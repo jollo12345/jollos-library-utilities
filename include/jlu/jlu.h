@@ -5,6 +5,7 @@
 #include "jlu/check_error.h"
 #include "jlu/int_types.h"
 #include "jlu/macros.h"
+#include "jlu/memory_functions.h"
 #include "jlu/mul_check_overflow.h"
 #include "jlu/sub_check_overflow.h"
 

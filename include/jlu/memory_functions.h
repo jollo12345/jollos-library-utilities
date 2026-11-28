@@ -27,6 +27,4 @@ typedef JLU_FreeFunc FreeFunc;
 
 typedef JLU_MemoryFunctions MemoryFunctions;
 
-constexpr JLU_MemoryFunctions MEMORY_FUNCTIONS_SDL = JLU_MEMORY_FUNCTIONS_SDL;
-
 #endif  // JLU_MEMORY_FUNCTIONS_H_WITHOUT_PREFIX

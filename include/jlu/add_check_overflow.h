@@ -4,53 +4,105 @@
 #include <jlu/int_types.h>
 #include <jlu/macros.h>
 
-bool JLU_addCheckOverflowI8(
-    JLU_I8 value_1,
-    JLU_I8 value_2,
-    JLU_I8* restrict result_out
-);
+static inline bool JLU_addCheckOverflowI8(
+    const JLU_I8 value_1,
+    const JLU_I8 value_2,
+    JLU_I8* const restrict result_out
+) {
+    if (result_out != nullptr) {
+        *result_out = (JLU_I8)((JLU_U8)value_1 + (JLU_U8)value_2);
+    }
+    return (
+        (value_2 >= 0 && value_1 <= JLU_I8_MAX - value_2) ||
+        (value_2 < 0 && value_1 >= JLU_I8_MIN - value_2)
+    );
+}
 
-bool JLU_addCheckOverflowI16(
-    JLU_I16 value_1,
-    JLU_I16 value_2,
-    JLU_I16* restrict result_out
-);
+static inline bool JLU_addCheckOverflowI16(
+    const JLU_I16 value_1,
+    const JLU_I16 value_2,
+    JLU_I16* const restrict result_out
+) {
+    if (result_out != nullptr) {
+        *result_out = (JLU_I16)((JLU_U16)value_1 + (JLU_U16)value_2);
+    }
+    return (
+        (value_2 >= 0 && value_1 <= JLU_I16_MAX - value_2) ||
+        (value_2 < 0 && value_1 >= JLU_I16_MIN - value_2)
+    );
+}
 
-bool JLU_addCheckOverflowI32(
-    JLU_I32 value_1,
-    JLU_I32 value_2,
-    JLU_I32* restrict result_out
-);
+static inline bool JLU_addCheckOverflowI32(
+    const JLU_I32 value_1,
+    const JLU_I32 value_2,
+    JLU_I32* const restrict result_out
+) {
+    if (result_out != nullptr) {
+        *result_out = (JLU_I32)((JLU_U32)value_1 + (JLU_U32)value_2);
+    }
+    return (
+        (value_2 >= 0 && value_1 <= JLU_I32_MAX - value_2) ||
+        (value_2 < 0 && value_1 >= JLU_I32_MIN - value_2)
+    );
+}
 
-bool JLU_addCheckOverflowI64(
-    JLU_I64 value_1,
-    JLU_I64 value_2,
-    JLU_I64* restrict result_out
-);
+static inline bool JLU_addCheckOverflowI64(
+    const JLU_I64 value_1,
+    const JLU_I64 value_2,
+    JLU_I64* const restrict result_out
+) {
+    if (result_out != nullptr) {
+        *result_out = (JLU_I64)((JLU_U64)value_1 + (JLU_U64)value_2);
+    }
+    return (
+        (value_2 >= 0 && value_1 <= JLU_I64_MAX - value_2) ||
+        (value_2 < 0 && value_1 >= JLU_I64_MIN - value_2)
+    );
+}
 
-bool JLU_addCheckOverflowU8(
-    JLU_U8 value_1,
-    JLU_U8 value_2,
-    JLU_U8* restrict result_out
-);
+static inline bool JLU_addCheckOverflowU8(
+    const JLU_U8 value_1,
+    const JLU_U8 value_2,
+    JLU_U8* const restrict result_out
+) {
+    if (result_out != nullptr) {
+        *result_out = value_1 + value_2;
+    }
+    return (value_1 <= JLU_U8_MAX - value_2);
+}
 
-bool JLU_addCheckOverflowU16(
-    JLU_U16 value_1,
-    JLU_U16 value_2,
-    JLU_U16* restrict result_out
-);
+static inline bool JLU_addCheckOverflowU16(
+    const JLU_U16 value_1,
+    const JLU_U16 value_2,
+    JLU_U16* const restrict result_out
+) {
+    if (result_out != nullptr) {
+        *result_out = value_1 + value_2;
+    }
+    return (value_1 <= JLU_U16_MAX - value_2);
+}
 
-bool JLU_addCheckOverflowU32(
-    JLU_U32 value_1,
-    JLU_U32 value_2,
-    JLU_U32* restrict result_out
-);
+static inline bool JLU_addCheckOverflowU32(
+    const JLU_U32 value_1,
+    const JLU_U32 value_2,
+    JLU_U32* const restrict result_out
+) {
+    if (result_out != nullptr) {
+        *result_out = value_1 + value_2;
+    }
+    return (value_1 <= JLU_U32_MAX - value_2);
+}
 
-bool JLU_addCheckOverflowU64(
-    JLU_U64 value_1,
-    JLU_U64 value_2,
-    JLU_U64* restrict result_out
-);
+static inline bool JLU_addCheckOverflowU64(
+    const JLU_U64 value_1,
+    const JLU_U64 value_2,
+    JLU_U64* const restrict result_out
+) {
+    if (result_out != nullptr) {
+        *result_out = value_1 + value_2;
+    }
+    return (value_1 <= JLU_U64_MAX - value_2);
+}
 
 #define JLU_addCheckOverflow_GENERIC_2(value_1, value_2) _Generic( \
     (value_1),                                                     \

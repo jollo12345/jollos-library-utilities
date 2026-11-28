@@ -1,6 +1,6 @@
 #include <unity.h>
 
-#define WITHOUT_PREFIX
+#define JLU_WITHOUT_PREFIX
 #include "jlu/mul_check_overflow.h"
 
 static void mul_check_overflow_sint8_test_1(void) {

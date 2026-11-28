@@ -1,4 +1,4 @@
-#define WITHOUT_PREFIX
+#define JLU_WITHOUT_PREFIX
 #include "jlu/jlu.h"
 
 /* Checks if including all files in the library creates any compiler errors to

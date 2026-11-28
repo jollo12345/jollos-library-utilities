@@ -1,8 +1,6 @@
 #ifndef JLU_MEMORY_FUNCTIONS_H
 #define JLU_MEMORY_FUNCTIONS_H
 
-#include <SDL3/SDL_assert.h>
-
 #include "jlu/int_types.h"
 
 typedef void*(JLU_MallocFunc)(void* context, JLU_U64 size);
@@ -17,22 +15,6 @@ typedef struct JLU_MemoryFunctions {
     JLU_ReallocFunc* realloc;
     JLU_FreeFunc* free;
 } JLU_MemoryFunctions;
-
-void* _JLU_mallocWrapper_SDL(void* context, JLU_U64 size);
-
-void* _JLU_callocWrapper_SDL(void* context, JLU_U64 num, JLU_U64 size);
-
-void* _JLU_reallocWrapper_SDL(void* context, void* ptr, JLU_U64 new_size);
-
-void _JLU_freeWrapper_SDL(void* context, void* ptr);
-
-constexpr JLU_MemoryFunctions JLU_MEMORY_FUNCTIONS_SDL = (JLU_MemoryFunctions){
-    .context = nullptr,
-    .malloc = &_JLU_mallocWrapper_SDL,
-    .calloc = &_JLU_callocWrapper_SDL,
-    .realloc = &_JLU_reallocWrapper_SDL,
-    .free = &_JLU_freeWrapper_SDL,
-};
 
 #endif  // JLU_MEMORY_FUNCTIONS_H
 

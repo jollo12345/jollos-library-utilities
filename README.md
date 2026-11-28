@@ -16,9 +16,12 @@ C23.
 - C23-capable compiler (GCC, Clang)
 - CMake 3.21 or newer
 - [SDL3](https://github.com/libsdl-org/SDL)
-- Optional for tests: git and network access at configure time
-  (fetches [Unity](https://github.com/ThrowTheSwitch/Unity)) and
-  [gcovr](https://gcovr.com) for coverage
+
+### Optional
+
+- git and network access at configure time
+  (fetches [Unity](https://github.com/ThrowTheSwitch/Unity) for tests)
+- [gcovr](https://gcovr.com) for test coverage
 
 ## Building
 
@@ -39,12 +42,14 @@ cmake --build build
 
 Either `JLU_BUILD_SHARED` or `JLU_BUILD_STATIC` must be enabled.
 
-## Error Checking
+## Features
+
+### Error Checking
 
 Macros to make error checking clearer. Assumes that function returns
 indicate a erronious result when !(expr) evaluates to true which is
-the case for `nullptr` and `false` and most SDL functions use to
-indicate errors. Be aware that most standard library functions do not
+the case for `nullptr` and `false` and most SDL functions this use to
+indicate errors. Be aware that standard library functions do not
 follow this convention.
 
 ```c
@@ -59,7 +64,7 @@ bool func() {
     }
 
     buffer = malloc(Foo_getBufferSize(foo) * sizeof(int));
-    if(!foo) {
+    if(!buffer) {
         goto error;
     }
 
@@ -76,7 +81,8 @@ error:
     return false;
 }
 
-#define WITHOUT_PREFIX
+#define JLU_WITHOUT_PREFIX
+#define JLU_ERROR_MESSAGE_LOGGER(...) printf(...)
 #include <jlu/check_error.h>
 
 bool func() {
@@ -110,7 +116,7 @@ error:
 }
 ```
 
-## Int Types
+### Int Types
 
 Definitions for common signed and unsigned integer types aswell as
 their maximum and minimum values. Names are shortend to keep code
@@ -122,15 +128,15 @@ concise.
 | `C8`   | 8-bit character type for UTF-8 and ASCII. |
 | `C16`  | 16-bit character type for UTF-16.         |
 | `S8`   | 8-bit signed integer.                     |
-| `S16`  | 16-bit signed integer.                    |
-| `S32`  | 32-bit signed integer.                    |
-| `S64`  | 64-bit signed integer.                    |
+| `I16`  | 16-bit signed integer.                    |
+| `I32`  | 32-bit signed integer.                    |
+| `I64`  | 64-bit signed integer.                    |
 | `U8`   | 8-bit unsigned integer.                   |
 | `U16`  | 16-bit unsigned integer.                  |
 | `U32`  | 32-bit unsigned integer.                  |
 | `U64`  | 64-bit unsigned integer.                  |
 
-## Float Types
+### Float Types
 
 Definitions for common float types aswell as their maximum and
 minimum values. Names are shortend to keep code concise.
@@ -140,11 +146,15 @@ minimum values. Names are shortend to keep code concise.
 | `F32`  | 32-bit float.  |
 | `F64`  | 64-bit double. |
 
-## Over- and Underflow Checking
+### Over- and Underflow Checking
 
 Overflow checking for signed unsigned types. Provides functions for
 each type and a generic function.
 
-## Macros for Generic Functions
+### Macros for Generic Functions
 
 Usefull macros for implementing generic functions.
+
+### Memory Functions
+
+A interface for 

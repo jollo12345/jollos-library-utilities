@@ -10,7 +10,6 @@ include(CMakePackageConfigHelpers)
 
 option(JLU_BUILD_SHARED "Build the shared library" ON)
 option(JLU_BUILD_STATIC "Build the static library" OFF)
-option(JLU_STATIC_SDL "Link SDL3 statically" OFF)
 
 option(JLU_BUILD_TESTS "Build tests" OFF)
 option(JLU_ENABLE_COVERAGE "Enable coverage" OFF)
@@ -18,14 +17,6 @@ option(JLU_ENABLE_COVERAGE "Enable coverage" OFF)
 if(NOT JLU_BUILD_SHARED AND NOT JLU_BUILD_STATIC)
   message(
     FATAL_ERROR "Enable at least one of JLU_BUILD_SHARED / JLU_BUILD_STATIC")
-endif()
-
-if(JLU_STATIC_SDL)
-  find_package(SDL3 REQUIRED CONFIG COMPONENTS SDL3-static)
-  set(JLU_SDL3_TARGET SDL3::SDL3-static)
-else()
-  find_package(SDL3 REQUIRED CONFIG COMPONENTS SDL3-shared)
-  set(JLU_SDL3_TARGET SDL3::SDL3-shared)
 endif()
 
 file(GLOB_RECURSE JLU_HEADERS CONFIGURE_DEPENDS
@@ -39,7 +30,6 @@ if(JLU_BUILD_SHARED)
   add_library(JLU-shared SHARED ${JLU_HEADERS} ${JLU_SOURCES})
   add_library(JLU::JLU-shared ALIAS JLU-shared)
 
-  target_link_libraries(JLU-shared PUBLIC ${JLU_SDL3_TARGET})
   target_compile_features(JLU-shared PUBLIC c_std_23)
   target_include_directories(
     JLU-shared PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -64,7 +54,6 @@ if(JLU_BUILD_STATIC)
   add_library(JLU-static STATIC ${JLU_HEADERS} ${JLU_SOURCES})
   add_library(JLU::JLU-static ALIAS JLU-static)
 
-  target_link_libraries(JLU-static PUBLIC ${JLU_SDL3_TARGET})
   target_compile_features(JLU-static PUBLIC c_std_23)
   target_include_directories(
     JLU-static PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>

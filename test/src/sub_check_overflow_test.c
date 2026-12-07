@@ -1,6 +1,7 @@
 #include <unity.h>
 
 #define JLU_WITHOUT_PREFIX
+#include "jlu/int_types.h"
 #include "jlu/sub_check_overflow.h"
 
 static void sub_check_underflow_sint8_test_1(void) {

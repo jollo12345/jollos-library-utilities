@@ -2,6 +2,7 @@
 
 #define JLU_WITHOUT_PREFIX
 #include "jlu/add_check_overflow.h"
+#include "jlu/int_types.h"
 
 static void add_check_overflow_sint8_test_1(void) {
     I8 result;

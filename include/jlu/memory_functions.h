@@ -1,7 +1,12 @@
 #ifndef JLU_MEMORY_FUNCTIONS_H
 #define JLU_MEMORY_FUNCTIONS_H
 
+#pragma push_macro("JLU_WITHOUT_PREFIX")
+#undef JLU_WITHOUT_PREFIX
+
 #include "jlu/int_types.h"
+
+#pragma pop_macro("JLU_WITHOUT_PREFIX")
 
 typedef void*(JLU_MallocFunc)(void* context, JLU_U64 size);
 typedef void*(JLU_CallocFunc)(void* context, JLU_U64 num, JLU_U64 size);

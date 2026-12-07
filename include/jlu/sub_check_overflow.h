@@ -1,8 +1,13 @@
 #ifndef JLU_SUB_CHECK_OVERFLOW_H
 #define JLU_SUB_CHECK_OVERFLOW_H
 
-#include <jlu/int_types.h>
-#include <jlu/macros.h>
+#pragma push_macro("JLU_WITHOUT_PREFIX")
+#undef JLU_WITHOUT_PREFIX
+
+#include "jlu/int_types.h"
+#include "jlu/macros.h"
+
+#pragma pop_macro("JLU_WITHOUT_PREFIX")
 
 bool JLU_subCheckOverflowI8(
     const JLU_I8 value_1,

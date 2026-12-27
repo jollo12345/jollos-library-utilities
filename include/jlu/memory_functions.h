@@ -10,9 +10,9 @@
 
 #pragma pop_macro("JLU_WITHOUT_PREFIX")
 
-typedef void*(JLU_MallocFunc)(void* context, JLU_Size size);
-typedef void*(JLU_CallocFunc)(void* context, JLU_Size num, JLU_Size size);
-typedef void*(JLU_ReallocFunc)(void* context, void* ptr, JLU_Size new_size);
+typedef void*(JLU_MallocFunc)(void* context, JLU_USize size);
+typedef void*(JLU_CallocFunc)(void* context, JLU_USize num, JLU_USize size);
+typedef void*(JLU_ReallocFunc)(void* context, void* ptr, JLU_USize new_size);
 typedef void(JLU_FreeFunc)(void* context, void* ptr);
 
 typedef struct JLU_MemoryFunctions {

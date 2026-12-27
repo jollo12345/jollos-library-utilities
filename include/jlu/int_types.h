@@ -37,8 +37,8 @@ constexpr JLU_U64 JLU_U64_MAX = UINT64_MAX;
 typedef size_t JLU_USize;
 constexpr JLU_USize JLU_USIZE_MAX = SIZE_MAX;
 
-typedef uintptr_t JLU_UPointer;
-constexpr JLU_UPointer JLU_UPOINTER_MAX = UINTPTR_MAX;
+typedef uintptr_t JLU_UPtr;
+constexpr JLU_UPtr JLU_UPTR_MAX = UINTPTR_MAX;
 
 typedef max_align_t JLU_MaxAlign;
 
@@ -80,8 +80,8 @@ constexpr U64 U64_MAX = JLU_U64_MAX;
 typedef JLU_USize Size;
 constexpr USize USIZE_MAX = JLU_USIZE_MAX;
 
-typedef UPointer JLU_UPointer;
-constexpr UPointer UPOINTER_MAX = JLU_UPOINTER_MAX;
+typedef UPointer JLU_UPtr;
+constexpr UPtr UPTR_MAX = JLU_UPTR_MAX;
 
 typedef JLU_MaxAlign MaxAlign;
 

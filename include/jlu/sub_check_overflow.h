@@ -17,6 +17,7 @@ bool JLU_subCheckOverflowI8(
     if (result_out != nullptr) {
         *result_out = (JLU_I8)((JLU_U8)value_1 - (JLU_U8)value_2);
     }
+
     return (
         ((value_2 >= 0) && (value_1 >= JLU_I8_MIN + value_2)) ||
         ((value_2 < 0) && (value_1 <= JLU_I8_MAX + value_2))
@@ -31,6 +32,7 @@ bool JLU_subCheckOverflowI16(
     if (result_out != nullptr) {
         *result_out = (JLU_I16)((JLU_U16)value_1 - (JLU_U16)value_2);
     }
+
     return (
         ((value_2 >= 0) && (value_1 >= JLU_I16_MIN + value_2)) ||
         ((value_2 < 0) && (value_1 <= JLU_I16_MAX + value_2))
@@ -45,6 +47,7 @@ bool JLU_subCheckOverflowI32(
     if (result_out != nullptr) {
         *result_out = (JLU_I32)((JLU_U32)value_1 - (JLU_U32)value_2);
     }
+
     return (
         ((value_2 >= 0) && (value_1 >= JLU_I32_MIN + value_2)) ||
         ((value_2 < 0) && (value_1 <= JLU_I32_MAX + value_2))
@@ -59,6 +62,7 @@ bool JLU_subCheckOverflowI64(
     if (result_out != nullptr) {
         *result_out = (JLU_I64)((JLU_U64)value_1 - (JLU_U64)value_2);
     }
+
     return (
         ((value_2 >= 0) && (value_1 >= JLU_I64_MIN + value_2)) ||
         ((value_2 < 0) && (value_1 <= JLU_I64_MAX + value_2))
@@ -73,6 +77,7 @@ bool JLU_subCheckOverflowU8(
     if (result_out != nullptr) {
         *result_out = value_1 - value_2;
     }
+
     return value_1 >= value_2;
 }
 
@@ -84,6 +89,7 @@ bool JLU_subCheckOverflowU16(
     if (result_out != nullptr) {
         *result_out = value_1 - value_2;
     }
+
     return value_1 >= value_2;
 }
 
@@ -95,6 +101,7 @@ bool JLU_subCheckOverflowU32(
     if (result_out != nullptr) {
         *result_out = value_1 - value_2;
     }
+
     return value_1 >= value_2;
 }
 
@@ -106,6 +113,7 @@ bool JLU_subCheckOverflowU64(
     if (result_out != nullptr) {
         *result_out = value_1 - value_2;
     }
+
     return value_1 >= value_2;
 }
 
@@ -239,15 +247,15 @@ bool JLU_subCheckOverflowU64(
 #if defined(JLU_WITHOUT_PREFIX) && !defined(JLU_SUB_CHECK_OVERFLOW_H_WITHOUT_PREFIX)
 #define JLU_SUB_CHECK_OVERFLOW_H_WITHOUT_PREFIX
 
-#define subCheckOverflowJLU_I8 JLU_subCheckOverflowJLU_I8
-#define subCheckOverflowJLU_I16 JLU_subCheckOverflowJLU_I16
-#define subCheckOverflowJLU_I32 JLU_subCheckOverflowJLU_I32
-#define subCheckOverflowJLU_I64 JLU_subCheckOverflowJLU_I64
+#define subCheckOverflowI8 JLU_subCheckOverflowI8
+#define subCheckOverflowI16 JLU_subCheckOverflowI16
+#define subCheckOverflowI32 JLU_subCheckOverflowI32
+#define subCheckOverflowI64 JLU_subCheckOverflowI64
 
-#define subCheckOverflowJLU_U8 JLU_subCheckOverflowJLU_U8
-#define subCheckOverflowJLU_U16 JLU_subCheckOverflowJLU_U16
-#define subCheckOverflowJLU_U32 JLU_subCheckOverflowJLU_U32
-#define subCheckOverflowJLU_U64 JLU_subCheckOverflowJLU_U64
+#define subCheckOverflowU8 JLU_subCheckOverflowU8
+#define subCheckOverflowU16 JLU_subCheckOverflowU16
+#define subCheckOverflowU32 JLU_subCheckOverflowU32
+#define subCheckOverflowU64 JLU_subCheckOverflowU64
 
 #define subCheckOverflow(...) \
     JLU_DISPATCH(JLU_CONCAT_EXPAND(JLU_subCheckOverflow_GENERIC_, JLU_NARGS(__VA_ARGS__)), __VA_ARGS__)

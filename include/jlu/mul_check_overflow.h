@@ -121,6 +121,7 @@ static inline bool JLU_mulCheckOverflowU32(
     if (result_out != nullptr) {
         *result_out = value_1 * value_2;
     }
+
     return (
         (value_1 == 0u) ||
         (value_2 <= JLU_U32_MAX / value_1)
@@ -135,6 +136,7 @@ static inline bool JLU_mulCheckOverflowU64(
     if (result_out != nullptr) {
         *result_out = value_1 * value_2;
     }
+
     return (
         (value_1 == 0u) ||
         (value_2 <= JLU_U64_MAX / value_1)
@@ -271,15 +273,15 @@ static inline bool JLU_mulCheckOverflowU64(
 #if defined(JLU_WITHOUT_PREFIX) && !defined(JLU_MUL_CHECK_OVERFLOW_H_WITHOUT_PREFIX)
 #define JLU_MUL_CHECK_OVERFLOW_H_WITHOUT_PREFIX
 
-#define mulCheckOverflowJLU_I8 JLU_mulCheckOverflowJLU_I1
-#define mulCheckOverflowJLU_I16 JLU_mulCheckOverflowJLU_I16
-#define mulCheckOverflowJLU_I32 JLU_mulCheckOverflowJLU_I32
-#define mulCheckOverflowJLU_I64 JLU_mulCheckOverflowJLU_I64
+#define mulCheckOverflowI8 JLU_mulCheckOverflowI1
+#define mulCheckOverflowI16 JLU_mulCheckOverflowI16
+#define mulCheckOverflowI32 JLU_mulCheckOverflowI32
+#define mulCheckOverflowI64 JLU_mulCheckOverflowI64
 
-#define mulCheckOverflowJLU_U8 JLU_mulCheckOverflowJLU_U8
-#define mulCheckOverflowJLU_U16 JLU_mulCheckOverflowJLU_U16
-#define mulCheckOverflowJLU_U32 JLU_mulCheckOverflowJLU_U32
-#define mulCheckOverflowJLU_U64 JLU_mulCheckOverflowJLU_U64
+#define mulCheckOverflowU8 JLU_mulCheckOverflowU8
+#define mulCheckOverflowU16 JLU_mulCheckOverflowU16
+#define mulCheckOverflowU32 JLU_mulCheckOverflowU32
+#define mulCheckOverflowU64 JLU_mulCheckOverflowU64
 
 #define mulCheckOverflow(...) \
     JLU_DISPATCH(JLU_CONCAT_EXPAND(JLU_mulCheckOverflow_GENERIC_, JLU_NARGS(__VA_ARGS__)), __VA_ARGS__)

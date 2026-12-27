@@ -3,6 +3,7 @@
 
 #include "jlu/add_check_overflow.h"
 #include "jlu/check_error.h"
+#include "jlu/float_types.h"
 #include "jlu/int_types.h"
 #include "jlu/macros.h"
 #include "jlu/memory_functions.h"

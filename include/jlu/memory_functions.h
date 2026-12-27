@@ -1,6 +1,8 @@
 #ifndef JLU_MEMORY_FUNCTIONS_H
 #define JLU_MEMORY_FUNCTIONS_H
 
+#include <stddef.h>
+
 #pragma push_macro("JLU_WITHOUT_PREFIX")
 #undef JLU_WITHOUT_PREFIX
 
@@ -8,9 +10,9 @@
 
 #pragma pop_macro("JLU_WITHOUT_PREFIX")
 
-typedef void*(JLU_MallocFunc)(void* context, JLU_U64 size);
-typedef void*(JLU_CallocFunc)(void* context, JLU_U64 num, JLU_U64 size);
-typedef void*(JLU_ReallocFunc)(void* context, void* ptr, JLU_U64 new_size);
+typedef void*(JLU_MallocFunc)(void* context, JLU_Size size);
+typedef void*(JLU_CallocFunc)(void* context, JLU_Size num, JLU_Size size);
+typedef void*(JLU_ReallocFunc)(void* context, void* ptr, JLU_Size new_size);
 typedef void(JLU_FreeFunc)(void* context, void* ptr);
 
 typedef struct JLU_MemoryFunctions {
